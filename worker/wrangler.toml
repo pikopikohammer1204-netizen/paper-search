@@ -1,0 +1,13 @@
+# Cloudflare Worker の設定
+# APIキーと合言葉はここに書かない。Cloudflare のダッシュボードで
+# 「Variables and Secrets」に Secret として登録する：
+#   OPENALEX_KEY, S2_KEY, GEMINI_KEY, PASSPHRASE
+name = "paper-search-worker"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+# このページからの呼び出しだけを受け付ける（カンマ区切りで複数可）
+ALLOWED_ORIGINS = "https://pikopikohammer1204-netizen.github.io"
+# 和訳とAI評価に使う Gemini のモデル。無料枠の制限に合わせて変更してよい
+GEMINI_MODEL = "gemini-3.5-flash-lite"

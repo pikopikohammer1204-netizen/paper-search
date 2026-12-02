@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2a41">
+<title>論文さがし</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>論文さがし</h1>
+  <p class="sub">輪講の論文を、自分の研究に近い順に</p>
+</header>
+
+<main>
+  <!-- 検索 -->
+  <section id="view-search" class="view" aria-labelledby="tab-search">
+    <form id="search-form" class="panel" autocomplete="off">
+      <div id="groups"></div>
+
+      <label class="field">
+        <span class="label">自由入力</span>
+        <input id="free" type="search" placeholder="英語の語。日本語なら英訳候補を出します" enterkeyhint="search">
+      </label>
+      <p id="free-note" class="note" hidden></p>
+
+      <div class="row">
+        <label class="field small">
+          <span class="label">発行年（から）</span>
+          <input id="year-from" type="number" inputmode="numeric" min="1900" max="2100" placeholder="例 2015">
+        </label>
+        <label class="field small">
+          <span class="label">（まで）</span>
+          <input id="year-to" type="number" inputmode="numeric" min="1900" max="2100" placeholder="例 2026">
+        </label>
+        <label class="field small">
+          <span class="label">並び順</span>
+          <select id="sort">
+            <option value="ai">AI関連度</option>
+            <option value="new">新しい順</option>
+            <option value="cited">被引用数</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="search-btn" class="primary" type="submit">検索</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <ol id="results" class="results"></ol>
+    <button id="more-btn" class="secondary" type="button" hidden>もっと読み込む</button>
+  </section>
+
+  <!-- マイページ -->
+  <section id="view-mypage" class="view" hidden aria-labelledby="tab-mypage">
+    <div class="panel">
+      <h2>研究概要</h2>
+      <p class="note">AIが関連度を評価するときの基準になります。この端末のブラウザにだけ保存します。</p>
+      <textarea id="profile" rows="8" placeholder="自分の研究の目的・対象・手法を数行で"></textarea>
+      <button id="profile-save" class="primary" type="button">保存</button>
+      <p id="profile-note" class="note" role="status"></p>
+    </div>
+    <div class="panel">
+      <h2>登録語</h2>
+      <p class="note">同じグループの語は「いずれかを含む」、グループどうしは「すべて満たす」で検索します。</p>
+      <div id="group-editor"></div>
+      <button id="group-add" class="secondary" type="button">グループを追加</button>
+      <button id="group-reset" class="link" type="button">初期値に戻す</button>
+    </div>
+  </section>
+
+  <!-- 設定 -->
+  <section id="view-settings" class="view" hidden aria-labelledby="tab-settings">
+    <div class="panel">
+      <h2>接続の設定</h2>
+      <label class="field">
+        <span class="label">Worker の URL</span>
+        <input id="worker-url" type="url" placeholder="https://paper-search-worker.xxxx.workers.dev">
+      </label>
+      <label class="field">
+        <span class="label">合言葉</span>
+        <input id="passphrase" type="password" autocomplete="off">
+      </label>
+      <button id="settings-save" class="primary" type="button">保存</button>
+      <p id="settings-note" class="note" role="status"></p>
+      <p class="note">どちらもこの端末のブラウザにだけ保存します。APIキーはここでは扱いません。</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" role="tablist">
+  <button id="tab-search" role="tab" data-view="search" aria-selected="true">検索</button>
+  <button id="tab-mypage" role="tab" data-view="mypage" aria-selected="false">マイページ</button>
+  <button id="tab-settings" role="tab" data-view="settings" aria-selected="false">設定</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
